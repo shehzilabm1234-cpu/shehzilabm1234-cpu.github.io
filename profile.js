@@ -9,5 +9,5 @@ window.PORTFOLIO_PROFILE = {
   "fiverr": "https://www.fiverr.com/users/shehzilansari/",
   "github": "https://github.com/shehzilabm1234-cpu",
   "cv": "assets/Shehzil_Ansari_CV.pdf",
-  "photo": "assets/profile-photo.webp"
+  "photo": "assets/hero-portrait.webp"
 };
