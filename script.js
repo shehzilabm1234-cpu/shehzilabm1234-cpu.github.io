@@ -1,1 +1,60 @@
-(()=>{const p=window.PORTFOLIO_PROFILE||{};const root=document.documentElement;const theme=document.querySelector('.theme');let stored;try{stored=localStorage.getItem('sa-theme')}catch{};function setTheme(t){root.dataset.theme=t;theme.textContent=t==='dark'?'☀':'☾';theme.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}setTheme(stored==='light'?'light':'dark');theme.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('sa-theme',t)}catch{}};const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#navlinks');menu.onclick=()=>{let x=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(x))};nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.project').forEach(x=>x.hidden=b.dataset.category!=='All'&&x.dataset.filter!==b.dataset.category)});let dlg=document.querySelector('#lightbox');document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{dlg.querySelector('img').src=b.dataset.zoom;dlg.showModal()});dlg.querySelector('.close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});let links=document.querySelector('#contactLinks');const valid=v=>typeof v==='string'&&/^https:\/\//i.test(v);const email=typeof p.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)?p.email:'';for(const [label,v] of [['LinkedIn',p.linkedin],['Fiverr',p.fiverr],['GitHub',p.github],['CV',p.cv]]){if(valid(v)||(label==='CV'&&v&&v.startsWith('assets/'))){let a=document.createElement('a');a.textContent=label;a.href=v;if(valid(v)){a.target='_blank';a.rel='noopener noreferrer'}links.append(a)}}if(email){let a=document.createElement('a');a.textContent=email;a.href='mailto:'+email;links.prepend(a);document.querySelector('#inquiryAction').textContent='Open email draft';document.querySelector('#contactNote').textContent='The form opens your email client and does not store or send data on this website.'}else if(links.childElementCount){document.querySelector('#contactNote').textContent='Contact me through one of the profile links above, or copy a project inquiry.'}document.querySelector('#inquiry').onsubmit=async e=>{e.preventDefault();let name=document.querySelector('#name').value.trim(),topic=document.querySelector('#topic').value,body=document.querySelector('#message').value.trim(),s='Project inquiry: '+topic+'\nFrom: '+name+'\n\n'+body;if(email){location.href='mailto:'+email+'?subject='+encodeURIComponent('Project inquiry: '+topic)+'&body='+encodeURIComponent(s);document.querySelector('#formStatus').textContent='Your email draft will open if an email application is configured.'}else{try{await navigator.clipboard.writeText(s);document.querySelector('#formStatus').textContent='Inquiry copied. Paste it into your message.'}catch{document.querySelector('#formStatus').textContent='Copy unavailable in this browser. Select and copy your project details manually.'}}}})();
+(() => {
+  "use strict";
+  const profile = window.PORTFOLIO_PROFILE || {};
+  const root = document.documentElement;
+  const theme = document.querySelector(".theme");
+  let stored;
+  try { stored = localStorage.getItem("sa-theme"); } catch {}
+  function setTheme(value) {
+    root.dataset.theme = value;
+    theme.textContent = value === "dark" ? "☀" : "☾";
+    theme.setAttribute("aria-label", value === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
+  setTheme(stored === "light" ? "light" : "dark");
+  theme.addEventListener("click", () => {
+    const value = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(value);
+    try { localStorage.setItem("sa-theme", value); } catch {}
+  });
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#navlinks");
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+  }));
+  const filters = document.querySelectorAll(".filter");
+  const projects = document.querySelectorAll(".project");
+  filters.forEach(button => button.addEventListener("click", () => {
+    filters.forEach(item => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    projects.forEach(project => {
+      project.hidden = button.dataset.category !== "All" && project.dataset.filter !== button.dataset.category;
+    });
+  }));
+  const dialog = document.querySelector("#lightbox");
+  document.querySelectorAll("[data-zoom]").forEach(button => button.addEventListener("click", () => {
+    dialog.querySelector("img").src = button.dataset.zoom;
+    dialog.showModal();
+  }));
+  dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  const email = typeof profile.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
+    ? profile.email : "shehzilam1234@gmail.com";
+  const form = document.querySelector("#inquiry");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const name = document.querySelector("#name").value.trim();
+    const topic = document.querySelector("#topic").value;
+    const details = document.querySelector("#message").value.trim();
+    const subject = "Portfolio inquiry: " + topic;
+    const body = "Name: " + name + "\nProject type: " + topic + "\n\n" + details;
+    window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.querySelector("#formStatus").textContent = "Your draft will open if an email application is configured. You can also email me directly using the link.";
+  });
+})();
