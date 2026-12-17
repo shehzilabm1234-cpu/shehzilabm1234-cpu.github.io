@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A room-photo workspace that explores how customers could preview carpet designs in their own interiors.">
+<meta name="theme-color" content="#0b1f2c">
+<title>AI carpet &amp; room visualizer | Shehzil Ansari</title>
+<link rel="stylesheet" href="../style.css?v=4"><link rel="icon" href="../assets/favicon.png">
+<script src="../script.js?v=4" defer></script>
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="nav wrap">
+<a href="../index.html#home" class="brand"><span class="mark">SA</span><span>Shehzil <strong>Ansari</strong></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+<nav id="navlinks" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#contact">Contact</a></nav>
+<button class="theme" aria-label="Switch color theme" type="button">☀</button>
+</div></header>
+<main id="main" class="wrap case-main">
+<a class="back-link" href="../index.html#visualizer"><span aria-hidden="true">←</span> Back to projects</a>
+<div class="case-hero">
+  <div>
+    <p class="eyebrow">Computer vision · Computer-vision prototype</p>
+    <h1>AI carpet &amp; room visualizer</h1>
+    <p class="case-lead">A room-photo workspace that explores how customers could preview carpet designs in their own interiors.</p>
+    <div class="case-jump" aria-label="Case study sections"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#technical">Implementation</a></div>
+  </div>
+  <aside class="case-meta" aria-label="Project details">
+    <div><span>Developed by</span><strong>Shehzil Ansari</strong></div>
+    <div><span>Project scope</span><strong>Computer-vision prototype</strong></div>
+    <div><span>Technology</span><ul class="tech-chips"><li>WordPress</li><li>Python</li><li>FastAPI</li><li>OpenCV</li><li>PyTorch</li></ul></div>
+  </aside>
+</div>
+<section class="case-visuals" aria-labelledby="visuals-title">
+<h2 id="visuals-title">Project in action</h2>
+<div class="case-gallery"><figure class="case-figure"><button class="image-button" data-zoom="../assets/visualizer-1.webp" aria-label="Enlarge interface screenshot 1"><img src="../assets/visualizer-1.webp" alt="Carpet catalog and room-preview workspace — collection selection and design swatches." width="1200" height="900" loading="lazy"><span class="zoom-hint" aria-hidden="true">View larger ↗</span></button><figcaption>Carpet catalog and room-preview workspace — collection selection and design swatches.</figcaption></figure><figure class="case-figure"><button class="image-button" data-zoom="../assets/visualizer-2.webp" aria-label="Enlarge interface screenshot 2"><img src="../assets/visualizer-2.webp" alt="Room previews and floor-marking controls — two input examples inside the prototype." width="1200" height="900" loading="lazy"><span class="zoom-hint" aria-hidden="true">View larger ↗</span></button><figcaption>Room previews and floor-marking controls — two input examples inside the prototype.</figcaption></figure></div></section>
+<section class="case-section" id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Project overview</h2>
+  <div class="case-overview"><div><h3>The challenge</h3><p>Selecting a carpet from a swatch or product photograph can be difficult because a real room has perspective, lighting, furniture and irregular floor boundaries. A useful visualizer needs to preserve the original room context while accurately identifying the floor area and applying a chosen texture.</p></div><div><h3>The solution I built</h3><p>I developed a WordPress-based prototype that lets users upload and preview a room image, browse carpet collections, search design swatches and manually mark the floor region. I also explored a Python computer-vision backend to investigate floor segmentation and texture rendering for this workflow.</p></div></div></section>
+<section class="case-section" id="features" aria-labelledby="features-title"><h2 id="features-title">Key features</h2><div class="case-feature-grid"><article class="case-feature"><h3>Room image upload</h3><p>Loads a customer-selected room photograph into the preview workspace.</p></article><article class="case-feature"><h3>Collection navigation</h3><p>Groups carpet design options by collection so users can find relevant styles quickly.</p></article><article class="case-feature"><h3>Searchable design swatches</h3><p>Presents a visual catalog of carpet colors and patterns with search controls.</p></article><article class="case-feature"><h3>Manual floor marking</h3><p>Provides a control for helping the user identify the floor region when automatic detection is insufficient.</p></article><article class="case-feature"><h3>Segmentation experiments</h3><p>Explores Python-based identification of floor areas while protecting other room contents.</p></article><article class="case-feature"><h3>Texture-rendering experiments</h3><p>Investigates the application of carpet textures in the marked floor area with perspective and scene preservation as design goals.</p></article></div></section>
+<section class="case-section" id="workflow" aria-labelledby="workflow-title"><h2 id="workflow-title">How the system works</h2><ol class="case-flow"><li><h3>Upload a room photograph</h3><p>Load and inspect the original interior image.</p></li><li><h3>Choose a carpet design</h3><p>Select a collection and browse the available swatches.</p></li><li><h3>Identify the floor</h3><p>Use manual marking and experimental segmentation to define the intended replacement area.</p></li><li><h3>Evaluate rendering</h3><p>Explore texture placement while checking furniture boundaries, lighting and the preserved room context.</p></li></ol></section>
+<section class="case-section case-implementation" id="technical" aria-labelledby="technical-title">
+<div><h2 id="technical-title">Technical implementation</h2><p>I built the browser-facing interface around WordPress and explored a FastAPI backend for image processing. Python, OpenCV and PyTorch were used in the computer-vision and rendering experiments. The technical challenge is distinguishing the floor from furniture and other surfaces, then maintaining a believable perspective and texture scale.</p></div>
+<div class="case-result"><h3>Current validation</h3><p>The screenshots demonstrate the room-photo interface, collection browsing, design swatches and manual floor-marking control. They show input room previews, not verified generated carpet replacements. Reliable floor segmentation, texture realism and production hosting remain validation work.</p></div>
+</section>
+<section class="case-next" aria-label="Continue exploring">
+<div><h2>Have a similar project?</h2><p>Discuss your business requirements with me.</p><a class="btn primary" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a></div>
+<div class="next-links"><a href="../index.html#work">All case studies <span aria-hidden="true">↗</span></a><a href="converter.html"><span aria-hidden="true">←</span> Industrial BMP to EP converter</a></div></section>
+</main>
+<footer class="wrap footer"><span>© Shehzil Ansari</span><a href="#main">Back to top ↑</a><span>Software development · Selected work</span></footer>
+<dialog id="lightbox" aria-label="Enlarged project screenshot"><button type="button" aria-label="Close image" class="close">×</button><img alt="Enlarged portfolio screenshot"></dialog>
+</body></html>

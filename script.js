@@ -46,7 +46,7 @@
   const email = typeof profile.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
     ? profile.email : "shehzilam1234@gmail.com";
   const form = document.querySelector("#inquiry");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const name = document.querySelector("#name").value.trim();

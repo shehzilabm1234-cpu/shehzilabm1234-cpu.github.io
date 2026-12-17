@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A digital design preparation tool exploring bitmap-to-EP conversion for legacy carpet design workflows.">
+<meta name="theme-color" content="#0b1f2c">
+<title>Industrial BMP to EP converter | Shehzil Ansari</title>
+<link rel="stylesheet" href="../style.css?v=4"><link rel="icon" href="../assets/favicon.png">
+<script src="../script.js?v=4" defer></script>
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="nav wrap">
+<a href="../index.html#home" class="brand"><span class="mark">SA</span><span>Shehzil <strong>Ansari</strong></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+<nav id="navlinks" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#contact">Contact</a></nav>
+<button class="theme" aria-label="Switch color theme" type="button">☀</button>
+</div></header>
+<main id="main" class="wrap case-main">
+<a class="back-link" href="../index.html#converter"><span aria-hidden="true">←</span> Back to projects</a>
+<div class="case-hero">
+  <div>
+    <p class="eyebrow">Industrial software · File-conversion prototype</p>
+    <h1>Industrial BMP to EP converter</h1>
+    <p class="case-lead">A digital design preparation tool exploring bitmap-to-EP conversion for legacy carpet design workflows.</p>
+    <div class="case-jump" aria-label="Case study sections"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#technical">Implementation</a></div>
+  </div>
+  <aside class="case-meta" aria-label="Project details">
+    <div><span>Developed by</span><strong>Shehzil Ansari</strong></div>
+    <div><span>Project scope</span><strong>File-conversion prototype</strong></div>
+    <div><span>Technology</span><ul class="tech-chips"><li>PHP</li><li>Bitmap processing</li><li>Color quantization</li><li>Binary file handling</li><li>HTML &amp; CSS</li></ul></div>
+  </aside>
+</div>
+<section class="case-visuals" aria-labelledby="visuals-title">
+<h2 id="visuals-title">Project in action</h2>
+<div class="case-gallery"><figure class="case-figure"><button class="image-button" data-zoom="../assets/converter-1.webp" aria-label="Enlarge interface screenshot 1"><img src="../assets/converter-1.webp" alt="Color detection and design preview — two actual four-color test patterns." width="1200" height="900" loading="lazy"><span class="zoom-hint" aria-hidden="true">View larger ↗</span></button><figcaption>Color detection and design preview — two actual four-color test patterns.</figcaption></figure><figure class="case-figure"><button class="image-button" data-zoom="../assets/converter-2.webp" aria-label="Enlarge interface screenshot 2"><img src="../assets/converter-2.webp" alt="Conversion results — output metadata and downloadable EP file controls." width="1200" height="900" loading="lazy"><span class="zoom-hint" aria-hidden="true">View larger ↗</span></button><figcaption>Conversion results — output metadata and downloadable EP file controls.</figcaption></figure></div></section>
+<section class="case-section" id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Project overview</h2>
+  <div class="case-overview"><div><h3>The challenge</h3><p>Legacy carpet-design workflows may depend on specialized design formats and manual preparation. A bitmap image is easy to view, but its dimensions, colors and byte representation do not automatically match the format expected by a target industrial system.</p></div><div><h3>The solution I built</h3><p>I built a browser-based converter that accepts BMP design files and prepares an experimental EP output. It processes the bitmap into a manageable color palette and a mapped pixel grid, allowing a user to inspect the design preview and conversion metadata before downloading the generated file.</p></div></div></section>
+<section class="case-section" id="features" aria-labelledby="features-title"><h2 id="features-title">Key features</h2><div class="case-feature-grid"><article class="case-feature"><h3>Bitmap file processing</h3><p>Reads BMP design inputs and extracts the image information required for conversion.</p></article><article class="case-feature"><h3>Automatic resizing</h3><p>Prepares the image dimensions for the experimental output format.</p></article><article class="case-feature"><h3>Four-color palette detection</h3><p>Reduces source color information to a compact palette for the prototype workflow.</p></article><article class="case-feature"><h3>Design mapping &amp; preview</h3><p>Displays mapped pixel states and detected colors so the user can inspect the processed design.</p></article><article class="case-feature"><h3>Binary EP generation</h3><p>Writes a downloadable experimental EP file based on the processed image and configured conversion logic.</p></article><article class="case-feature"><h3>Conversion metadata</h3><p>Shows input dimensions, generated EP rows and file size for comparison between test outputs.</p></article></div></section>
+<section class="case-section" id="workflow" aria-labelledby="workflow-title"><h2 id="workflow-title">How the system works</h2><ol class="case-flow"><li><h3>Upload a bitmap</h3><p>Choose a BMP file containing a carpet pattern.</p></li><li><h3>Process the image</h3><p>Read the source image, resize it and detect a four-color palette.</p></li><li><h3>Review the mapped design</h3><p>Inspect the palette and preview of the converted grid.</p></li><li><h3>Generate an EP file</h3><p>Download the experimental output and review its reported dimensions and size.</p></li></ol></section>
+<section class="case-section case-implementation" id="technical" aria-labelledby="technical-title">
+<div><h2 id="technical-title">Technical implementation</h2><p>I developed the converter in PHP with bitmap reading, image processing, palette quantization and binary-file generation logic. The two documented tests report successful file creation: one input was 1279 × 319 and the output was reported as 638 rows; another input was 1628 × 324 with 648 reported rows. These are converter-reported results, not evidence of successful production operation.</p></div>
+<div class="case-result"><h3>Current validation</h3><p>File generation, palette mapping and preview are demonstrated in the documented tests. Physical color ordering, controller compatibility, machine acceptance and production readiness require separate validation on the target equipment.</p></div>
+</section>
+<section class="case-next" aria-label="Continue exploring">
+<div><h2>Have a similar project?</h2><p>Discuss your business requirements with me.</p><a class="btn primary" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a></div>
+<div class="next-links"><a href="../index.html#work">All case studies <span aria-hidden="true">↗</span></a><a href="hunter.html"><span aria-hidden="true">←</span> HunterStudio: lead research &amp; CRM</a><a href="visualizer.html">Next: AI carpet &amp; room visualizer <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer class="wrap footer"><span>© Shehzil Ansari</span><a href="#main">Back to top ↑</a><span>Software development · Selected work</span></footer>
+<dialog id="lightbox" aria-label="Enlarged project screenshot"><button type="button" aria-label="Close image" class="close">×</button><img alt="Enlarged portfolio screenshot"></dialog>
+</body></html>
